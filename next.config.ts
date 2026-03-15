@@ -7,10 +7,13 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "zoro-dev.com",
-        port: "", 
+        port: "",
       },
     ],
-  }
+  },
+  output: 'export',
+  distDir: 'out',
+  basePath: '/landing-ui',
 };
 
 export default nextConfig;
