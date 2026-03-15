@@ -111,14 +111,63 @@ export default function Projects() {
       `}</style>
       <div className="mx-auto w-full max-w-7xl px-4 md:px-0">
         <div className="flex flex-wrap gap-6 md:flex-nowrap">
+          {/* Right: Project details (synced with smooth transition) */}
+          <aside
+            className="
+              w-full rounded-xl p-6 md:w-1/2 md:pl-10
+              flex flex-col items-start justify-center text-left
+            "
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeIdx}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="w-full"
+              >
+                <h2 id="project-title" className="text-3xl font-bold text-zinc-900">
+                  {active.title}
+                </h2>
+
+                <p id="project-description" className="mt-4 text-[18px] leading-relaxed text-zinc-600">
+                  {active.description}
+                </p>
+
+                <ul className="mt-6 flex flex-col gap-2 text-zinc-700">
+                  <li>
+                    <strong className="font-medium">Technologies:</strong>{" "}
+                    <span id="project-technologies">{active.technologies}</span>
+                  </li>
+                  <li>
+                    <strong className="font-medium">Date:</strong>{" "}
+                    <span id="project-date">{active.date}</span>
+                  </li>
+                  <li>
+                    <strong className="font-medium">Live Link:</strong>{" "}
+                    <a
+                      id="project-link"
+                      target="_blank"
+                      href={active.link}
+                      rel="noreferrer"
+                      className="text-blue-600 underline-offset-2 hover:underline"
+                    >
+                      View Project
+                    </a>
+                  </li>
+                </ul>
+              </motion.div>
+            </AnimatePresence>
+          </aside>
+
           {/* Left: Swiper */}
           <div className="w-full md:w-1/2">
             <div className="relative projects-swiper-wrapper">
               <Swiper
                 modules={[Navigation, Autoplay, EffectCards, A11y, Pagination, Mousewheel]}
                 effect="cards"
-                grabCursor
-                loop
+                grabCursor 
                 speed={600}
                 cardsEffect={{
                   perSlideOffset: 8,
@@ -133,10 +182,10 @@ export default function Projects() {
                 }}
                 mousewheel={{
                   enabled: true,
-                  forceToAxis: true,
+                  forceToAxis: false,
                   sensitivity: 1,
-                  thresholdTime: 400,
-                  thresholdDelta: 10,
+                  thresholdTime: 350,
+                  releaseOnEdges: true,
                 }}
                 pagination={{
                   clickable: true,
@@ -218,55 +267,7 @@ export default function Projects() {
             </div>
           </div>
 
-          {/* Right: Project details (synced with smooth transition) */}
-          <aside
-            className="
-              w-full rounded-xl p-6 md:w-1/2 md:pl-10
-              flex flex-col items-end justify-center text-right
-            "
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={activeIdx}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="w-full"
-              >
-                <h2 id="project-title" className="text-3xl font-bold text-zinc-900">
-                  {active.title}
-                </h2>
-
-                <p id="project-description" className="mt-4 text-[18px] leading-relaxed text-zinc-600">
-                  {active.description}
-                </p>
-
-                <ul className="mt-6 flex flex-col gap-2 text-zinc-700">
-                  <li>
-                    <strong className="font-medium">Technologies:</strong>{" "}
-                    <span id="project-technologies">{active.technologies}</span>
-                  </li>
-                  <li>
-                    <strong className="font-medium">Date:</strong>{" "}
-                    <span id="project-date">{active.date}</span>
-                  </li>
-                  <li>
-                    <strong className="font-medium">Live Link:</strong>{" "}
-                    <a
-                      id="project-link"
-                      target="_blank"
-                      href={active.link}
-                      rel="noreferrer"
-                      className="text-blue-600 underline-offset-2 hover:underline"
-                    >
-                      View Project
-                    </a>
-                  </li>
-                </ul>
-              </motion.div>
-            </AnimatePresence>
-          </aside>
+          
         </div>
       </div>
     </section>
