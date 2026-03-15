@@ -14,21 +14,52 @@ import {
 } from "@/components/ui/sheet";
 
 const navLinks = [
-  { href: "/#", label: "Home" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#process", label: "Process" },
-  { href: "/#partners", label: "Partners" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#", label: "Home", sectionId: null },
+  { href: "/#projects", label: "Projects", sectionId: "projects" },
+  { href: "/#process", label: "Process", sectionId: "process" },
+  { href: "/#partners", label: "Partners", sectionId: "partners" },
+  { href: "/#contact", label: "Contact", sectionId: "contact" },
 ];
+
+const SECTION_IDS = navLinks.map((l) => l.sectionId).filter(Boolean) as string[];
+const ACTIVE_OFFSET = 120; // px from top of viewport to consider section "in view"
+
+function getActiveSection(): string | null {
+  if (typeof window === "undefined") return null;
+  for (const id of SECTION_IDS) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= ACTIVE_OFFSET && rect.bottom > ACTIVE_OFFSET) return id;
+  }
+  return null;
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+      setActiveSection(getActiveSection());
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      () => setActiveSection(getActiveSection()),
+      { rootMargin: `-${ACTIVE_OFFSET}px 0px -50% 0px`, threshold: 0 }
+    );
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -64,18 +95,27 @@ export function SiteHeader() {
             aria-label="Main navigation"
             className="hidden items-center gap-1 md:flex"
           >
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                )}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive =
+                (link.sectionId === null && activeSection === null) ||
+                link.sectionId === activeSection;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={cn(
+                    "rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                    isActive
+                      ? "text-foreground bg-muted/80"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Mobile menu */}
@@ -103,16 +143,27 @@ export function SiteHeader() {
                 aria-label="Mobile navigation"
                 className="mt-8 flex flex-col gap-1"
               >
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="rounded-lg px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    onClick={() => setOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {navLinks.map((link) => {
+                  const isActive =
+                    (link.sectionId === null && activeSection === null) ||
+                    link.sectionId === activeSection;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      aria-current={isActive ? "true" : undefined}
+                      className={cn(
+                        "rounded-lg px-4 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        isActive
+                          ? "bg-muted text-foreground"
+                          : "text-foreground hover:bg-muted"
+                      )}
+                      onClick={() => setOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
               </nav>
             </SheetContent>
           </Sheet>
