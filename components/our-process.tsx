@@ -1,13 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Mousewheel, Pagination, Keyboard } from "swiper/modules";
 import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import "swiper/css";
 import "swiper/css/pagination";
 import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
   {
@@ -57,10 +61,30 @@ interface OurProcessProps {
 
 export default function OurProcess({ className }: OurProcessProps) {
   const [active, setActive] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: "top top",
+        end: "+=100vh",
+        pin: true,
+        pinSpacing: true,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className={cn("relative min-h-screen w-full text-white overflow-hidden", className)}>
-      <div className="sticky top-0">
+    <section
+      ref={sectionRef}
+      className={cn("relative min-h-screen w-full text-white overflow-hidden", className)}
+    >
+      <div className="h-screen w-full">
         <Swiper
           direction="vertical"
           slidesPerView={1}
