@@ -1,11 +1,11 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Mousewheel, Pagination, Keyboard } from "swiper/modules";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CheckCircle2 } from "lucide-react";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -17,42 +17,39 @@ const steps = [
   {
     title: "Fill the Form",
     description:
-      "Tell us about your project, goals, and ideas using our onboarding form.",
+      "Tell us about your project, goals, and ideas using our onboarding form. We'll gather all the essential details to understand your vision.",
+    image: "https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
   },
   {
-    title: "Meeting",
+    title: "Discovery Meeting",
     description:
-      "We schedule a discovery meeting to understand your goals and expectations.",
+      "We schedule a comprehensive discovery meeting to dive deep into your goals, expectations, and success criteria.",
+    image: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
   },
   {
     title: "Requirement & Timeline",
     description:
-      "We finalize requirements, scope of work, timeline, and budget.",
+      "We finalize requirements, scope of work, timeline, and budget with complete transparency and alignment.",
+    image: "https://images.pexels.com/photos/3183153/pexels-photo-3183153.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
   },
   {
     title: "Development",
     description:
-      "Our team begins development using modern tools and agile workflows.",
+      "Our expert team begins development using cutting-edge tools, modern frameworks, and agile workflows.",
+    image: "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
   },
   {
-    title: "Preview",
+    title: "Preview & Review",
     description:
-      "You receive a preview build to review before final deployment.",
+      "You receive a preview build to thoroughly review, test, and provide feedback before final deployment.",
+    image: "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
   },
   {
-    title: "Live",
+    title: "Launch & Support",
     description:
-      "After approval, the project goes live and we ensure everything runs smoothly.",
+      "After approval, the project goes live with our full support. We ensure everything runs smoothly and your users have an amazing experience.",
+    image: "https://images.pexels.com/photos/276452/pexels-photo-276452.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop",
   },
-];
-
-const slideBgColors = [
-  "#0f172a", // slate-900
-  "#0c4a6e", // sky-900
-  "#1e3a5f", // blue-900
-  "#312e81", // indigo-900
-  "#4c1d95", // violet-900
-  "#701a75", // fuchsia-900
 ];
 
 interface OurProcessProps {
@@ -97,7 +94,7 @@ export default function OurProcess({ className }: OurProcessProps) {
           }}
           keyboard={{ enabled: true }}
           pagination={{
-            clickable: true,
+            clickable: true, 
           }}
           modules={[Mousewheel, Pagination, Keyboard]}
           onSlideChange={(swiper) => setActive(swiper.realIndex)}
@@ -105,10 +102,19 @@ export default function OurProcess({ className }: OurProcessProps) {
         >
           {steps.map((step, index) => (
             <SwiperSlide key={index}>
-              <div
-                className="flex h-screen w-full items-center justify-center px-6 transition-colors duration-500"
-                style={{ backgroundColor: slideBgColors[index % slideBgColors.length] }}
-              >
+              <div className="relative flex h-screen w-full items-center justify-center px-6">
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700"
+                  style={{
+                    backgroundImage: `url(${step.image})`,
+                    transform: active === index ? 'scale(1)' : 'scale(1.1)',
+                  }}
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-slate-900/70" />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
                 <motion.div
                   initial={{ opacity: 0, y: 60, filter: "blur(8px)" }}
                   animate={
@@ -120,34 +126,66 @@ export default function OurProcess({ className }: OurProcessProps) {
                     duration: 0.65,
                     ease: [0.25, 0.46, 0.45, 0.94],
                   }}
-                  className="max-w-2xl text-center"
+                  className="relative z-10 max-w-3xl text-center"
                 >
-                  <div className="mb-4 text-sm uppercase tracking-widest text-blue-400">
-                    Step {index + 1}
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={active === index ? { scale: 1 } : { scale: 0 }}
+                    transition={{ delay: 0.2, duration: 0.4, ease: "backOut" }}
+                    className="mb-6 inline-flex items-center justify-center"
+                  >
+                    <div className="relative">
+                      <div className="absolute inset-0 animate-ping rounded-full bg-emerald-400/40" />
+                      <CheckCircle2 className="relative h-16 w-16 text-emerald-400" strokeWidth={1.5} />
+                    </div>
+                  </motion.div>
+
+                  <div className="mb-4 inline-block rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
+                    <span className="text-sm font-semibold uppercase tracking-widest text-emerald-300">
+                      Step {index + 1} of {steps.length}
+                    </span>
                   </div>
 
-                  <h2 className="text-4xl md:text-5xl font-bold">
+                  <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
                     {step.title}
                   </h2>
 
-                  <p className="mt-6 text-lg text-gray-300 leading-relaxed">
+                  <p className="mt-6 text-xl md:text-2xl text-gray-200 leading-relaxed max-w-2xl mx-auto font-light">
                     {step.description}
                   </p>
 
-                  <div className="mt-10 flex justify-center gap-2">
+                  <div className="mt-12 flex justify-center gap-2">
                     {steps.map((_, i) => (
                       <div
                         key={i}
-                        className={`h-2 rounded-full transition-all ${i === active
-                          ? "w-10 bg-blue-500"
-                          : "w-3 bg-gray-600"
-                          }`}
+                        className={`h-1.5 rounded-full transition-all duration-500 ${
+                          i === active
+                            ? "w-12 bg-emerald-400 shadow-lg shadow-emerald-400/50"
+                            : i < active
+                            ? "w-8 bg-emerald-600/60"
+                            : "w-4 bg-gray-600/60"
+                        }`}
                       />
                     ))}
                   </div>
 
+                  {active < steps.length - 1 && (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.8 }}
+                      className="mt-16 text-sm text-gray-400 flex items-center justify-center gap-2"
+                    >
+                      <span>Scroll or swipe to continue</span>
+                      <motion.div
+                        animate={{ y: [0, 4, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity }}
+                      >
+                        ↓
+                      </motion.div>
+                    </motion.div>
+                  )}
                 </motion.div>
-
               </div>
             </SwiperSlide>
           ))}
