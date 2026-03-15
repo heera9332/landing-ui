@@ -5,13 +5,13 @@ import LogoCloud from "@/components/logo-cloud";
 import OurProcess from "@/components/our-process";
 import Footer from "@/components/footer";
 import { HeroParallax } from "@/components/ui/hero-parallax";
-import ShowCaseMobile from "@/components/show-case-mobile";
+import { HomePageJsonLd } from "@/components/seo-json-ld";
 
 export default function Home() {
-  
   return (
-    <> 
-    <HeroParallax products={[
+    <>
+      <HomePageJsonLd />
+      <HeroParallax products={[
         {
           title: "Business Website",
           link: "https://atlastudios.com/",
@@ -57,12 +57,12 @@ export default function Home() {
           link: "https://portfolio-2-0-theta-topaz.vercel.app/",
           thumbnail: "https://zoro-dev.com/images/slider-project-2.png",
         },
-    ]}/>
-    <Projects/>
-    <ScrollShowcase /> 
-    <OurProcess/>
-    <LogoCloud/>
-    <Footer/>
+      ]} />
+      <Projects />
+      <ScrollShowcase />
+      <OurProcess />
+      <LogoCloud />
+      <Footer />
     </>
   );
 }
