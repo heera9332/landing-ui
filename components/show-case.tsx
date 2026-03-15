@@ -111,7 +111,8 @@ export default function ScrollShowcase() {
     return (
         <section
             ref={sectionRef}
-            className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-slate-900 via-slate-950 to-black"
+            className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-slate-900 via-slate-950 to-black "
+            id="show-case"
         >
             <div className="absolute top-32 left-8 md:left-16 z-20">
                 <motion.div
@@ -135,7 +136,7 @@ export default function ScrollShowcase() {
 
             <div
                 ref={scrollerRef}
-                className="flex h-full items-center"
+                className="flex h-[140%] md:h-full items-center"
             >
                 {cards.map((card) => (
                     <div

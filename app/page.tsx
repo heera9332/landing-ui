@@ -1,10 +1,12 @@
-import Hero from "@/components/hero";
+
 import Projects from "@/components/projects";
 import ScrollShowcase from "@/components/show-case";
 import LogoCloud from "@/components/logo-cloud";
 import OurProcess from "@/components/our-process";
 import Footer from "@/components/footer";
 import { HeroParallax } from "@/components/ui/hero-parallax";
+import ShowCaseMobile from "@/components/show-case-mobile";
+
 export default function Home() {
   
   return (
@@ -57,7 +59,7 @@ export default function Home() {
         },
     ]}/>
     <Projects/>
-    <ScrollShowcase />
+    <ScrollShowcase /> 
     <OurProcess/>
     <LogoCloud/>
     <Footer/>
