@@ -20,7 +20,7 @@ interface LogoCloudProps {
 
 export default function LogoCloud({ className }: LogoCloudProps) {
   return (
-    <section className={cn("py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800", className)}>
+    <section id="partners" className={cn("py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800", className)}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

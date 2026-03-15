@@ -113,7 +113,7 @@ export default function ScrollShowcase() {
             ref={sectionRef}
             className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-slate-900 via-slate-950 to-black"
         >
-            <div className="absolute top-16 left-8 md:left-16 z-20">
+            <div className="absolute top-32 left-8 md:left-16 z-20">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}

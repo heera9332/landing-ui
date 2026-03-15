@@ -1,8 +1,9 @@
 import "./globals.css";
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { Inter } from 'next/font/google';
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { SiteHeader } from "@/components/site-header";
+import { Inter } from "next/font/google";
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ["latin"] });
 
 export default function RootLayout({
   children,
@@ -11,11 +12,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.className}`}
-      >
+      <body className={inter.className}>
         <TooltipProvider>
-          {children}
+          <SiteHeader />
+          <main id="main-content" className="pt-14 sm:pt-16">{children}</main>
         </TooltipProvider>
       </body>
     </html>

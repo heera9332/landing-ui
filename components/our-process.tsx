@@ -81,6 +81,7 @@ export default function OurProcess({ className }: OurProcessProps) {
 
   return (
     <section
+      id="process"
       ref={sectionRef}
       className={cn("relative min-h-screen w-full text-white overflow-hidden", className)}
     >
