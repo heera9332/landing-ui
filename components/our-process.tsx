@@ -42,6 +42,15 @@ const steps = [
   },
 ];
 
+const slideBgColors = [
+  "#0f172a", // slate-900
+  "#0c4a6e", // sky-900
+  "#1e3a5f", // blue-900
+  "#312e81", // indigo-900
+  "#4c1d95", // violet-900
+  "#701a75", // fuchsia-900
+];
+
 interface OurProcessProps {
   className?: string;
 }
@@ -50,65 +59,75 @@ export default function OurProcess({ className }: OurProcessProps) {
   const [active, setActive] = useState(0);
 
   return (
-    <section className={cn("h-screen w-full bg-black text-white overflow-hidden", className)}>
-
-      <Swiper
-        direction="vertical"
-        slidesPerView={1}
-        speed={900} 
-        mousewheel={{
-          forceToAxis: true,
-          sensitivity: 1,
-          releaseOnEdges: true,
-        }}
-        keyboard={{ enabled: true }}
-        pagination={{
-          clickable: true,
-        }}
-        modules={[Mousewheel, Pagination, Keyboard]}
-        onSlideChange={(swiper) => setActive(swiper.realIndex)}
-        className="h-screen"
-      >
-        {steps.map((step, index) => (
-          <SwiperSlide key={index}>
-            <div className="flex h-screen w-full items-center justify-center px-6">
-
-              <motion.div
-                initial={{ opacity: 0, y: 80 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="max-w-2xl text-center"
+    <section className={cn("relative min-h-screen w-full text-white overflow-hidden", className)}>
+      <div className="sticky top-0">
+        <Swiper
+          direction="vertical"
+          slidesPerView={1}
+          speed={900}
+          mousewheel={{
+            forceToAxis: true,
+            sensitivity: 1,
+            releaseOnEdges: true,
+          }}
+          keyboard={{ enabled: true }}
+          pagination={{
+            clickable: true,
+          }}
+          modules={[Mousewheel, Pagination, Keyboard]}
+          onSlideChange={(swiper) => setActive(swiper.realIndex)}
+          className="h-screen"
+        >
+          {steps.map((step, index) => (
+            <SwiperSlide key={index}>
+              <div
+                className="flex h-screen w-full items-center justify-center px-6 transition-colors duration-500"
+                style={{ backgroundColor: slideBgColors[index % slideBgColors.length] }}
               >
-                <div className="mb-4 text-sm uppercase tracking-widest text-blue-400">
-                  Step {index + 1}
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, y: 60, filter: "blur(8px)" }}
+                  animate={
+                    active === index
+                      ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                      : { opacity: 0, y: 40, filter: "blur(4px)" }
+                  }
+                  transition={{
+                    duration: 0.65,
+                    ease: [0.25, 0.46, 0.45, 0.94],
+                  }}
+                  className="max-w-2xl text-center"
+                >
+                  <div className="mb-4 text-sm uppercase tracking-widest text-blue-400">
+                    Step {index + 1}
+                  </div>
 
-                <h2 className="text-4xl md:text-5xl font-bold">
-                  {step.title}
-                </h2>
+                  <h2 className="text-4xl md:text-5xl font-bold">
+                    {step.title}
+                  </h2>
 
-                <p className="mt-6 text-lg text-gray-300 leading-relaxed">
-                  {step.description}
-                </p>
+                  <p className="mt-6 text-lg text-gray-300 leading-relaxed">
+                    {step.description}
+                  </p>
 
-                <div className="mt-10 flex justify-center gap-2">
-                  {steps.map((_, i) => (
-                    <div
-                      key={i}
-                      className={`h-2 rounded-full transition-all ${i === active
+                  <div className="mt-10 flex justify-center gap-2">
+                    {steps.map((_, i) => (
+                      <div
+                        key={i}
+                        className={`h-2 rounded-full transition-all ${i === active
                           ? "w-10 bg-blue-500"
                           : "w-3 bg-gray-600"
-                        }`}
-                    />
-                  ))}
-                </div>
+                          }`}
+                      />
+                    ))}
+                  </div>
 
-              </motion.div>
+                </motion.div>
 
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </section>
   );
 }

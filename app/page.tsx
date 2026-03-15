@@ -11,8 +11,8 @@ export default function Home() {
     <Hero/>
     <Projects/>
     <ScrollShowcase />
-    <LogoCloud/>
     <OurProcess/>
+    <LogoCloud/>
     <Footer/>
     </>
   );
