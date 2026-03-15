@@ -167,6 +167,7 @@ export default function Projects() {
               <Swiper
                 modules={[Navigation, Autoplay, EffectCards, A11y, Pagination, Mousewheel]}
                 effect="cards"
+                loop={true}
                 grabCursor 
                 speed={600}
                 cardsEffect={{
