@@ -45,7 +45,7 @@ export default function Home() {
         {
           title: "WordPress Ecommerce",
           link: "http://edevhindi.com/shop",
-          thumbnail: "/images/image.png",
+          thumbnail: "/landing-ui/images/hero.png",
         },
         {
           title: "WordPress CMS",

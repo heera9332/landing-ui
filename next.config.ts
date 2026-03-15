@@ -1,19 +1,21 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   images: {
     remotePatterns: [
       {
         protocol: "https",
         hostname: "zoro-dev.com",
-        port: "",
       },
     ],
+    unoptimized: true, // REQUIRED for static export
   },
-  output: 'export',
-  distDir: 'out',
-  basePath: '/landing-ui',
+
+  output: "export",
+  distDir: "out",
+
+  basePath: "/landing-ui",
+  assetPrefix: "/landing-ui/",
 };
 
 export default nextConfig;
